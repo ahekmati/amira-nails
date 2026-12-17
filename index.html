@@ -63,6 +63,21 @@
     margin-top: 0.4rem;
   }
 
+  /* ── VIDEO ── */
+  .video-wrap {
+    width: 100%;
+    max-width: 480px;
+    padding: 1.5rem 1.5rem 0;
+  }
+
+  .video-wrap video {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    background: var(--stone);
+    display: block;
+  }
+
   /* ── TAGLINE ── */
   .tagline {
     width: 100%;
@@ -161,6 +176,7 @@
   /* ── MOBILE FINE TUNING ── */
   @media (max-width: 380px) {
     .logo { font-size: 1.8rem; }
+    .video-wrap { padding: 1rem 1rem 0; }
     .actions { padding: 1.5rem 1rem 2.5rem; }
   }
 
@@ -176,6 +192,13 @@
   <div class="logo">Amira<br>Nail Art</div>
   <div class="logo-sub">Balneário Camboriú</div>
 </header>
+
+<!-- VIDEO -->
+<div class="video-wrap">
+  <video src="media/amira-salon.mp4" poster="media/amira-salon-poster.jpg"
+         autoplay muted loop playsinline preload="metadata"
+         aria-label="Vídeo do salão Amira Nail Art"></video>
+</div>
 
 <!-- TAGLINE -->
 <div class="tagline">
