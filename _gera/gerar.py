@@ -146,7 +146,8 @@ GERAIS = [("Precisa marcar horário?", "Sim, a gente só atende com hora marcada
           ("Como vocês esterilizam os instrumentos?", "Em autoclave, entre uma cliente e outra."),
           ("Posso levar criança?", "Criança que vai fazer as unhas é bem-vinda, com um responsável. Só como acompanhante não dá, por causa dos produtos químicos, das cabines de luz e dos instrumentos cortantes."),
           ("Quais formas de pagamento vocês aceitam?", "Dinheiro, Pix e cartão."),
-          ("Tem onde estacionar?", "Normalmente tem vaga na rua, bem em frente.")]
+          ("Tem onde estacionar?", "Normalmente tem vaga na rua, bem em frente."),
+          ("Vocês atendem em inglês e espanhol?", "Sim, a gente fala inglês e espanhol no salão.")]
 corpo = f'''<div class="escuro"><div class="dentro abre"><div><h1>Salão de unhas em Balneário Camboriú</h1>
 <p>Unhas, spa dos pés, cílios e sobrancelhas na Rua 3100, no Centro. Você escolhe a profissional e o horário, e a gente te espera.</p>{botoes("pt")}</div>
 <div class="arco">{foto("salao-mesas", "Mesas de mármore e poltronas do salão Amira Nail Art, em Balneário Camboriú", cedo=True)}</div></div></div>
@@ -227,18 +228,20 @@ servico("sobrancelhas", "Design de sobrancelhas em Balneário Camboriú", "Desig
 # ------------------------------------------------------------------ espanhol e ingles
 TITULOS = {"es": [("gel", "Uñas en gel"), ("along", "Extensión de uñas"), ("mp", "Manicura y pedicura"), ("spa", "Spa de pies"), ("cil", "Pestañas"), ("sob", "Cejas"), ("rosto", "Rostro y labios")],
            "en": [("gel", "Gel nails"), ("along", "Nail extensions"), ("mp", "Manicure and pedicure"), ("spa", "Foot spa"), ("cil", "Lashes"), ("sob", "Brows"), ("rosto", "Face and lips")]}
-TX = {"es": dict(t="Salón de uñas en Balneário Camboriú | Amira Nail Art", d="Uñas en gel, soft gel, manicura, pedicura, spa de pies, pestañas y cejas en el Centro de Balneário Camboriú. Escribinos en español por WhatsApp.",
-                 h="Salón de uñas en Balneário Camboriú", p="Uñas, spa de pies, pestañas y cejas en la Rua 3100, en el Centro. Escribinos en español por WhatsApp y te ayudamos a elegir el servicio y el horario.",
+TX = {"es": dict(t="Salón de uñas en Balneário Camboriú | Amira Nail Art", d="Uñas en gel, soft gel, manicura, pedicura, spa de pies, pestañas y cejas en el Centro de Balneário Camboriú. Hablamos español.",
+                 h="Salón de uñas en Balneário Camboriú", p="Uñas, spa de pies, pestañas y cejas en la Rua 3100, en el Centro. En el salón hablamos español. Escribinos por WhatsApp y te ayudamos a elegir el servicio y el horario.",
                  lista="Servicios y precios", faqt="Antes de venir", onde="Normalmente se puede estacionar justo enfrente.", alt="Mesas de mármol y sillones del salón Amira Nail Art",
-                 faq=[("¿Puedo reservar en español?", "Sí. Escribinos en español por WhatsApp y te respondemos en español. La agenda online también sirve, está en portugués."),
+                 faq=[("¿Hablan español en el salón?", "Sí, hablamos español, inglés y portugués."),
+                      ("¿Puedo reservar en español?", "Sí. Escribinos en español por WhatsApp y te respondemos en español. La agenda online también sirve, está en portugués."),
                       ("¿Necesito turno?", "Sí, atendemos solo con turno."), ("¿Tengo que pagar una seña?", "Si tenés un número de Brasil, puede que sí: te llegan el valor y el plazo por WhatsApp, y se descuenta del total. Si tu número es de otro país, te avisamos por WhatsApp."),
                       ("¿Cómo puedo pagar?", "En efectivo (reales), con tarjeta o con Pix."), ("¿Y si tengo que cancelar?", "Avisanos por WhatsApp con 24 horas de anticipación."),
                       ("¿Puedo ir con niños?", "Si se van a hacer las uñas, son bienvenidos, con un adulto. Solo como acompañantes no, por los productos químicos y los instrumentos cortantes."),
                       ("¿Cómo esterilizan los instrumentos?", "En autoclave, entre una clienta y otra.")]),
-      "en": dict(t="Nail salon in Balneário Camboriú, Brazil | Amira Nail Art", d="Gel nails, extensions, manicure, pedicure, foot spa, lashes and brows in central Balneário Camboriú. See prices and message us in English on WhatsApp.",
-                 h="Nail salon in Balneário Camboriú", p="Nails, foot spa, lashes and brows on Rua 3100, in the centre. Message us in English on WhatsApp and we'll help you pick a service and a time.",
+      "en": dict(t="Nail salon in Balneário Camboriú, Brazil | Amira Nail Art", d="Gel nails, extensions, manicure, pedicure, foot spa, lashes and brows in central Balneário Camboriú. See prices and book. We speak English.",
+                 h="Nail salon in Balneário Camboriú", p="Nails, foot spa, lashes and brows on Rua 3100, in the centre. We speak English at the salon. Message us on WhatsApp and we'll help you pick a service and a time.",
                  lista="Services and prices", faqt="Before you come", onde="You can usually park right outside.", alt="Marble tables and armchairs at Amira Nail Art",
-                 faq=[("Can I book in English?", "Yes. Message us in English on WhatsApp and we'll answer in English. Online booking works too, in Portuguese."),
+                 faq=[("Do you speak English at the salon?", "Yes, we speak English, Spanish and Portuguese."),
+                      ("Can I book in English?", "Yes. Message us in English on WhatsApp and we'll answer in English. Online booking works too, in Portuguese."),
                       ("Do I need an appointment?", "Yes, we work by appointment only."), ("Do I need to pay a deposit?", "With a Brazilian number, sometimes: the amount and deadline arrive on WhatsApp, and it comes off your total. If your number is from another country, we'll tell you on WhatsApp."),
                       ("How can I pay?", "Cash (reais), card or Pix."), ("What if I need to cancel?", "Let us know on WhatsApp at least 24 hours ahead."),
                       ("Can I bring children?", "Children having their nails done are welcome, with an adult. They can't come along just to wait, because of the chemicals and sharp tools."),
