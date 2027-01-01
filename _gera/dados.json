@@ -17,7 +17,7 @@
   {"id":"banho","g":"gel","pt":"Banho de gel","es":"Baño de gel","en":"Gel overlay","preco":250,"min":120,"d":"Camadas finas de gel na sua unha, sem aumentar o comprimento. Inclui esmaltação em gel."},
   {"id":"blindagem","g":"gel","pt":"Blindagem","es":"Kapping","en":"Nail strengthening overlay","preco":229,"min":120,"d":"Camada fina que reforça a unha natural, sem aumentar o comprimento. Inclui esmaltação em gel."},
   {"id":"rem-gel","g":"gel","pt":"Remoção de esmaltação em gel","es":"Remoción de esmaltado en gel","en":"Gel polish removal","preco":83,"min":30,"d":""},
-  {"id":"soft","g":"along","pt":"Alongamento em soft gel","es":"Extensión en soft gel","en":"Soft gel extensions","preco":240,"min":120,"d":"Leve e confortável, com acabamento natural."},
+  {"id":"soft","g":"along","pt":"Alongamento em soft gel","es":"Extensión en soft gel","en":"Soft gel extensions","preco":240,"min":180,"d":"Leve e confortável, com acabamento natural."},
   {"id":"molde","g":"along","pt":"Alongamento em gel (molde F1)","es":"Extensión en gel (molde F1)","en":"Gel extensions (F1 mould)","preco":311,"min":180,"d":"O gel é moldado direto sobre a sua unha. Inclui esmaltação em gel."},
   {"id":"fibra","g":"along","pt":"Alongamento em fibra de vidro","es":"Extensión en fibra de vidrio","en":"Fibreglass extensions","preco":311,"min":150,"d":"Fios de fibra com gel. Boa opção para unha fraca ou roída. Inclui esmaltação em gel."},
   {"id":"man-soft","g":"along","pt":"Manutenção de soft gel","es":"Mantenimiento de soft gel","en":"Soft gel infill","preco":208,"min":120,"d":"Inclui esmaltação em gel."},
