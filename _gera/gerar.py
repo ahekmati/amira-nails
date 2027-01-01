@@ -65,9 +65,9 @@ def horas(lg):
     return f'<table class="horas"><caption>{u["hor"]}</caption><tbody>' + "".join(f'<tr><th scope="row">{DIAS[lg][i]}</th><td>{f(h[0]) + lig + f(h[1]) if h else u["fech"]}</td></tr>' for i, h in enumerate(D["horario"])) + "</tbody></table>"
 
 
-def onde(lg, extra):
+def onde(lg, extra, marmore=True):
     u = U[lg]
-    return f'''<section class="marmore claro" id="onde"><div class="dentro duas"><div><h2>{u["end"]}</h2>
+    return f'''<section class="claro{" marmore" if marmore else ""}" id="onde"><div class="dentro duas"><div><h2>{u["end"]}</h2>
 <address><p>{e(D["rua"])}<br>{e(D["bairro"])}, {e(D["cidade"])} - {D["uf"]}<br>CEP {D["cep"]}</p>
 <p><a href="{D["mapa"]}">{u["mapa"]}</a></p>
 <p>WhatsApp: <a href="{e(zap(u["oi"]))}">{D["telefone"]}</a><br>E-mail: <a href="mailto:{D["email"]}">{D["email"]}</a><br>Instagram: <a href="{D["instagram"]}">@amiranailart.bc</a></p></address>
@@ -153,8 +153,10 @@ corpo = f'''<div class="escuro"><div class="dentro abre"><div><h1>Salão de unha
 <section><div class="dentro"><h2>O que a gente faz</h2><ul class="cardapio">''' + "".join(f'<li><a href="/{r}/"><h3>{n}</h3><b>{de(g)}</b><p>{t}</p></a></li>' for r, n, t, g in LISTA) + f'''</ul><p class="nota">{U["pt"]["nota"]}</p></div></section>
 <section class="marmore"><div class="dentro duas centro"><div class="foto">{foto("spa-dos-pes", "Spa dos pés da Amira: sofá, bacias de mármore e torneiras douradas")}</div>
 <div><h2>Como é o salão</h2><p>As bacias do spa dos pés são de mármore, com água quente na torneira. Nas mesas, cada cliente tem a sua poltrona.</p><p>Os instrumentos passam pela autoclave entre uma cliente e outra, e seguimos as normas da Anvisa.</p><p>Tem bebida de cortesia enquanto você faz as unhas.</p></div></div></section>
-{perguntas("Antes de vir", GERAIS)}
-{onde("pt", "Normalmente dá para estacionar bem em frente.")}'''
+<section><div class="dentro duas centro"><div><h2>Unhas feitas aqui</h2><p>Gel, alongamento, cromado e desenho. Para copiar uma foto sua, manda no WhatsApp que a gente te diz o preço e o tempo.</p><p>Tem mais no Instagram, <a href="{D["instagram"]}">@amiranailart.bc</a>.</p></div>
+<div class="video"><video controls muted loop playsinline preload="none" width="720" height="960" poster="/media/unhas-amira.jpg" aria-label="Vídeo sem som com unhas feitas na Amira e o salão"><source src="/media/unhas-amira.mp4" type="video/mp4"></video></div></div></section>
+<div class="marmore">{perguntas("Antes de vir", GERAIS)}</div>
+{onde("pt", "Normalmente dá para estacionar bem em frente.", False)}'''
 pagina("/", "pt", "Amira Nail Art | Salão de unhas em Balneário Camboriú", f"Unhas em gel, alongamento, manicure, pedicure, spa dos pés, cílios e sobrancelhas no Centro de Balneário Camboriú. Veja preços e agende online.", corpo,
        [{**salao(), "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Serviços e preços", "itemListElement": ofertas(D["servicos"])}}, {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": D["nome"], "inLanguage": "pt-BR", "publisher": {"@id": SITE + "/#salao"}}])
 
