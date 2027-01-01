@@ -27,7 +27,7 @@ U = {"pt": dict(pula="Pular para o conteúdo", menu="Serviços", ag="Agendar onl
 def salao():
     horas = [{"@type": "OpeningHoursSpecification", "dayOfWeek": INGLES[i], "opens": h[0], "closes": h[1]} for i, h in enumerate(D["horario"]) if h]
     p = [s["preco"] for s in D["servicos"]]
-    return {"@type": "NailSalon", "@id": SITE + "/#salao", "name": D["nome"], "url": SITE + "/", "image": [f"{SITE}/media/{x}-1100.jpg" for x in ("salao-mesas", "spa-dos-pes", "salao-entrada")],
+    return {"@type": "NailSalon", "@id": SITE + "/#salao", "name": D["nome"], "url": SITE + "/", "image": [f"{SITE}/media/{x}-{FOTOS[x][0]}.jpg" for x in ("salao-flores", "spa-dos-pes", "salao-entrada")],
             "logo": SITE + "/media/logo.svg", "telephone": "+" + D["whatsapp"], "email": D["email"],
             "address": {"@type": "PostalAddress", "streetAddress": f"{D['rua']}, {D['bairro']}", "addressLocality": D["cidade"], "addressRegion": D["uf"], "postalCode": D["cep"], "addressCountry": "BR"},
             "geo": {"@type": "GeoCoordinates", "latitude": D["lat"], "longitude": D["lon"]}, "hasMap": D["mapa"], "openingHoursSpecification": horas,
@@ -41,10 +41,10 @@ def ofertas(l, lg="pt"):
 
 def foto(nome, alt, tam="(min-width:56rem) 30rem, 86vw", cedo=False, wh=None):
     w, h = wh or FOTOS[nome]
-    return f'<picture><source type="image/webp" srcset="/media/{nome}-600.webp 600w, /media/{nome}-1100.webp 1100w" sizes="{tam}"><img src="/media/{nome}-1100.jpg" alt="{e(alt)}" width="{w}" height="{h}"' + (' fetchpriority="high"' if cedo else ' loading="lazy"') + "></picture>"
+    return f'<picture><source type="image/webp" srcset="/media/{nome}-600.webp 600w, /media/{nome}-{w}.webp {w}w" sizes="{tam}"><img src="/media/{nome}-{w}.jpg" alt="{e(alt)}" width="{w}" height="{h}"' + (' fetchpriority="high"' if cedo else ' loading="lazy"') + "></picture>"
 
 
-FOTOS = {"salao-mesas": (1100, 1427), "spa-dos-pes": (1100, 1162), "salao-entrada": (1100, 981)}
+FOTOS = {"salao-flores": (696, 676), "spa-dos-pes": (1100, 1162), "salao-entrada": (1100, 981)}
 
 
 def botoes(lg, oi=None):
@@ -150,7 +150,7 @@ GERAIS = [("Precisa marcar horário?", "Sim, a gente só atende com hora marcada
           ("Vocês atendem em inglês e espanhol?", "Sim, a gente fala inglês e espanhol no salão.")]
 corpo = f'''<div class="escuro"><div class="dentro abre"><div><h1>Salão de unhas em Balneário Camboriú</h1>
 <p>Unhas, spa dos pés, cílios e sobrancelhas na Rua 3100, no Centro. Você escolhe a profissional e o horário, e a gente te espera.</p>{botoes("pt")}</div>
-<div class="arco">{foto("salao-mesas", "Mesas de mármore e poltronas do salão Amira Nail Art, em Balneário Camboriú", cedo=True)}</div></div></div>
+<div class="arco">{foto("salao-flores", "Salão Amira Nail Art, em Balneário Camboriú: spa dos pés com flores e mesas de mármore", cedo=True)}</div></div></div>
 <section><div class="dentro"><h2>O que a gente faz</h2><ul class="cardapio">''' + "".join(f'<li><a href="/{r}/"><h3>{n}</h3><b>{de(g)}</b><p>{t}</p></a></li>' for r, n, t, g in LISTA) + f'''</ul><p class="nota">{U["pt"]["nota"]}</p></div></section>
 <section class="marmore"><div class="dentro duas centro"><div class="foto">{foto("spa-dos-pes", "Spa dos pés da Amira: sofá, bacias de mármore e torneiras douradas")}</div>
 <div><h2>Como é o salão</h2><p>As bacias do spa dos pés são de mármore, com água quente na torneira. Nas mesas, cada cliente tem a sua poltrona.</p><p>Os instrumentos passam pela autoclave entre uma cliente e outra, e seguimos as normas da Anvisa.</p><p>Tem bebida de cortesia enquanto você faz as unhas.</p></div></div></section>
@@ -176,7 +176,7 @@ def servico(rota, h1, titulo, desc, intro, tabelas, blocos, faq, fotos, tambem, 
 
 
 dl = lambda l: "".join(f"<p><strong>{a}</strong> {b}</p>" for a, b in l)
-MESA = ("salao-mesas", "Mesas de atendimento em mármore no salão Amira Nail Art")
+MESA = ("salao-flores", "Salão Amira Nail Art por dentro: mesas de mármore, spa dos pés e flores")
 SPA = ("spa-dos-pes", "Bacias de mármore e torneiras douradas do spa dos pés da Amira")
 ENTRADA = ("salao-entrada", "Interior do salão Amira Nail Art, com balcão, mesas e parede de esmaltes")
 RETOQUE = ("E se descolar ou lascar?", "Em gel, blindagem, banho de gel e alongamento, se descolar ou lascar em até 7 dias a equipe avalia no salão e arruma sem custo. Batida, unha puxada e acetona não entram.")
@@ -230,7 +230,7 @@ TITULOS = {"es": [("gel", "Uñas en gel"), ("along", "Extensión de uñas"), ("m
            "en": [("gel", "Gel nails"), ("along", "Nail extensions"), ("mp", "Manicure and pedicure"), ("spa", "Foot spa"), ("cil", "Lashes"), ("sob", "Brows"), ("rosto", "Face and lips")]}
 TX = {"es": dict(t="Salón de uñas en Balneário Camboriú | Amira Nail Art", d="Uñas en gel, soft gel, manicura, pedicura, spa de pies, pestañas y cejas en el Centro de Balneário Camboriú. Hablamos español.",
                  h="Salón de uñas en Balneário Camboriú", p="Uñas, spa de pies, pestañas y cejas en la Rua 3100, en el Centro. En el salón hablamos español. Escribinos por WhatsApp y te ayudamos a elegir el servicio y el horario.",
-                 lista="Servicios y precios", faqt="Antes de venir", onde="Normalmente se puede estacionar justo enfrente.", alt="Mesas de mármol y sillones del salón Amira Nail Art",
+                 lista="Servicios y precios", faqt="Antes de venir", onde="Normalmente se puede estacionar justo enfrente.", alt="Salón Amira Nail Art por dentro: spa de pies con flores y mesas de mármol",
                  faq=[("¿Hablan español en el salón?", "Sí, hablamos español, inglés y portugués."),
                       ("¿Puedo reservar en español?", "Sí. Escribinos en español por WhatsApp y te respondemos en español. La agenda online también sirve, está en portugués."),
                       ("¿Necesito turno?", "Sí, atendemos solo con turno."), ("¿Tengo que pagar una seña?", "Si tenés un número de Brasil, puede que sí: te llegan el valor y el plazo por WhatsApp, y se descuenta del total. Si tu número es de otro país, te avisamos por WhatsApp."),
@@ -239,7 +239,7 @@ TX = {"es": dict(t="Salón de uñas en Balneário Camboriú | Amira Nail Art", d
                       ("¿Cómo esterilizan los instrumentos?", "En autoclave, entre una clienta y otra.")]),
       "en": dict(t="Nail salon in Balneário Camboriú, Brazil | Amira Nail Art", d="Gel nails, extensions, manicure, pedicure, foot spa, lashes and brows in central Balneário Camboriú. See prices and book. We speak English.",
                  h="Nail salon in Balneário Camboriú", p="Nails, foot spa, lashes and brows on Rua 3100, in the centre. We speak English at the salon. Message us on WhatsApp and we'll help you pick a service and a time.",
-                 lista="Services and prices", faqt="Before you come", onde="You can usually park right outside.", alt="Marble tables and armchairs at Amira Nail Art",
+                 lista="Services and prices", faqt="Before you come", onde="You can usually park right outside.", alt="Inside Amira Nail Art: foot spa with flowers and marble tables",
                  faq=[("Do you speak English at the salon?", "Yes, we speak English, Spanish and Portuguese."),
                       ("Can I book in English?", "Yes. Message us in English on WhatsApp and we'll answer in English. Online booking works too, in Portuguese."),
                       ("Do I need an appointment?", "Yes, we work by appointment only."), ("Do I need to pay a deposit?", "With a Brazilian number, sometimes: the amount and deadline arrive on WhatsApp, and it comes off your total. If your number is from another country, we'll tell you on WhatsApp."),
@@ -248,7 +248,7 @@ TX = {"es": dict(t="Salón de uñas en Balneário Camboriú | Amira Nail Art", d
                       ("How do you sterilise your tools?", "In an autoclave, between clients.")])}
 for lg, x in TX.items():
     meio = '<div style="height:2.5rem"></div>'.join(tabela(t, G[g], lg) for g, t in TITULOS[lg])
-    c = f'''<div class="escuro"><div class="dentro abre"><div><h1>{x["h"]}</h1><p>{x["p"]}</p>{botoes(lg)}</div><div class="arco">{foto("salao-mesas", x["alt"], cedo=True)}</div></div></div>
+    c = f'''<div class="escuro"><div class="dentro abre"><div><h1>{x["h"]}</h1><p>{x["p"]}</p>{botoes(lg)}</div><div class="arco">{foto("salao-flores", x["alt"], cedo=True)}</div></div></div>
 <section><div class="dentro"><h2>{x["lista"]}</h2>{meio}<p class="nota">{U[lg]["nota"]}</p></div></section>{perguntas(x["faqt"], x["faq"])}{onde(lg, x["onde"])}'''
     pagina(f"/{lg}/", lg, x["t"], x["d"], c, [{**salao(), "hasOfferCatalog": {"@type": "OfferCatalog", "name": x["lista"], "itemListElement": ofertas(D["servicos"], lg)}}])
 
