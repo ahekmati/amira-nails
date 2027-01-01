@@ -257,7 +257,7 @@ shutil.copy(AQUI + "/estilo.css", RAIZ + "/estilo.css")
 rotas = ["/"] + [f"/{p}/" for p, _ in PAGS] + ["/es/", "/en/"]
 open(RAIZ + "/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f'<url><loc>{SITE}{r}</loc><lastmod>{D["atualizado"]}</lastmod></url>\n' for r in rotas) + "</urlset>\n")
 open(RAIZ + "/robots.txt", "w").write("# Busca e respostas de IA: liberado\n" + "".join(f"User-agent: {b}\n" for b in ("Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "*")) + "Allow: /\nDisallow: /_gera/\n\n"
-     "# So para treinar modelos: bloqueado ate o Amir decidir\n" + "".join(f"User-agent: {b}\n" for b in ("GPTBot", "ClaudeBot", "CCBot", "Applebot-Extended", "Bytespider", "meta-externalagent")) + f"Disallow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+     "# So para treinar modelos: bloqueado\n" + "".join(f"User-agent: {b}\n" for b in ("GPTBot", "ClaudeBot", "CCBot", "Applebot-Extended", "Bytespider", "meta-externalagent")) + f"Disallow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 open(RAIZ + "/_headers", "w").write("""/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

@@ -11,7 +11,7 @@ User-agent: *
 Allow: /
 Disallow: /_gera/
 
-# So para treinar modelos: bloqueado ate o Amir decidir
+# So para treinar modelos: bloqueado
 User-agent: GPTBot
 User-agent: ClaudeBot
 User-agent: CCBot
